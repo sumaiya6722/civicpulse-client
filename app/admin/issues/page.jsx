@@ -234,7 +234,7 @@ export default function AdminIssuesPage() {
           <div className="mt-5 flex flex-wrap gap-3">
             <button
               type="submit"
-              className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700"
+              className="rounded-lg bg-cyan-400 px-5 py-2.5 text-sm font-medium text-black hover:bg-blue-700"
             >
               Apply Filters
             </button>

@@ -121,7 +121,7 @@ export default function AdminDashboard() {
       <aside className="hidden w-64 shrink-0 bg-slate-900 text-white md:block">
         <div className="border-b border-slate-700 px-6 py-6">
           <h1 className="text-2xl font-bold">
-            Civic<span className="text-blue-400">Pulse</span>
+            Civic<span className="text-cyan-500">Pulse</span>
           </h1>
           <p className="mt-1 text-sm text-slate-400">Admin Dashboard</p>
         </div>
@@ -137,7 +137,7 @@ export default function AdminDashboard() {
                 href={item.href}
                 className={`flex items-center gap-3 rounded-lg px-4 py-3 text-sm transition ${
                   active
-                    ? "bg-blue-600 text-white"
+                    ? "bg-cyan-300 text-black"
                     : "text-slate-300 hover:bg-slate-800 hover:text-white"
                 }`}
               >
