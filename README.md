@@ -5,8 +5,8 @@ CivicPulse is a Smart City Infrastructure Management Platform that allows citize
 
 ## Live Links
 
-- Frontend: YOUR_DEPLOYED_FRONTEND_URL
-- Backend: YOUR_DEPLOYED_BACKEND_URL
+- Frontend: [civicpulse-client](https://civicpulse-client-five.vercel.app/)
+- Backend: [civicpulse-server](https://civicpulse-server-rosy.vercel.app/)
 
 ## Technology Stack
 
@@ -63,10 +63,7 @@ sumaiya@$9Z
 
 ### 1. Clone the repository
 
-```bash
-git clone YOUR_FRONTEND_REPOSITORY_URL
-cd civicpulse-client
-```
+
 
 ### 2. Install dependencies
 
@@ -110,7 +107,7 @@ civicpulse-client/
 
 ## Backend Repository
 
-YOUR_BACKEND_REPOSITORY_URL
+[civicpulse-backend](https://github.com/sumaiya6722/civicpulse-server)
 
 ## Developer
 
