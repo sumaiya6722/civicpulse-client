@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { apiFetch } from "@/lib/api";
+import { apiFetch } from "../../../../lib/api";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 // import LocationMap from '@/components/LocationMap';

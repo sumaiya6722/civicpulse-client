@@ -12,7 +12,7 @@ import {
   Wrench,
 } from "lucide-react";
 
-import { apiFetch } from "@/lib/api";
+import { apiFetch } from "../../../lib/api";
 
 export default function StaffPage() {
   const [staff, setStaff] = useState([]);

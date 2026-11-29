@@ -1,4 +1,4 @@
-import StaffDashboard from "@/app/components/StaffDashboard";
+import StaffDashboard from "../../components/StaffDashboard";
 
 export default function DepartmentDashboard() {
   return <StaffDashboard role="department" />;
