@@ -1,4 +1,3 @@
-
 import StaffDashboard from "@/app/components/StaffDashboard";
 
 export default function DepartmentDashboard() {

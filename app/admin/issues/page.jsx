@@ -15,7 +15,7 @@ import {
   Filter,
 } from "lucide-react";
 
-import { apiFetch } from "@/lib/api";
+import { apiFetch } from "../../../lib/api";
 
 const statusOptions = [
   "pending",
@@ -125,7 +125,7 @@ export default function AdminIssuesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 p-5 md:p-8">
+    <div className="min-h-screen text-black bg-gray-100 p-5 md:p-8">
       {/* Page heading */}
       <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
@@ -317,9 +317,11 @@ export default function AdminIssuesPage() {
                         {issue.category}
                       </td>
 
+
                       <td className="px-5 py-4 text-gray-600">
-                        {issue.location}
+                        {issue.location?.address || "Location unavailable"}
                       </td>
+
 
                       <td className="px-5 py-4 text-gray-600">
                         {issue.assignedDepartment?.name || "Not assigned"}
@@ -327,10 +329,9 @@ export default function AdminIssuesPage() {
 
                       <td className="px-5 py-4">
                         <span
-                          className={`rounded-full px-3 py-1 text-xs font-medium ${
-                            statusStyles[issue.status] ||
+                          className={`rounded-full px-3 py-1 text-xs font-medium ${statusStyles[issue.status] ||
                             "bg-gray-100 text-gray-600"
-                          }`}
+                            }`}
                         >
                           {issue.status}
                         </span>

@@ -1,36 +1,117 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+# CivicPulse – Smart City Infrastructure Management Platform
 
-First, run the development server:
+CivicPulse is a Smart City Infrastructure Management Platform that allows citizens to report infrastructure problems and helps government departments and maintenance teams manage, track, and resolve reported issues.
+
+## Live Links
+
+- Frontend: YOUR_DEPLOYED_FRONTEND_URL
+- Backend: YOUR_DEPLOYED_BACKEND_URL
+
+## Technology Stack
+
+- Next.js
+- React
+- JavaScript
+- Tailwind CSS
+- Better Auth
+- Recharts
+- Lucide React
+
+## Features
+
+### Authentication
+- User registration and login
+- Role-based authentication and authorization
+- Separate dashboards for different user roles
+
+### Citizen
+- Submit infrastructure complaints
+- Upload issue images
+- Provide issue location and address
+- Track reported issues
+- View issue status and progress
+
+### Administrator
+- Manage departments and teams
+- Manage staff accounts
+- View reported issues
+- Assign issues to departments and maintenance teams
+
+### Department Manager
+- View department-assigned issues
+- Monitor issue progress
+- Manage department-related work
+
+### Maintenance Staff
+- View assigned tasks
+- View issue descriptions, images, and locations
+- Open issue locations in Google Maps
+- Start assigned work
+- Resolve issues with resolution notes
+- View activity history
+
+## Demo Credentials
+
+| Role | Email | Password |
+|---|---|---|
+| Maintenance Staff | demo.road.repair.team.1@example.com | CivicPulseDemo@2026 |
+| ADMIN | sumaiyaali6722@gmail.com |
+sumaiya@$9Z
+
+## Installation
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_FRONTEND_REPOSITORY_URL
+cd civicpulse-client
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure environment variables
+
+Create a `.env.local` file:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:5000/api
+```
+
+For production, use your deployed backend API URL.
+
+### 4. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+civicpulse-client/
+├── app/
+│   ├── admin/
+│   ├── citizen/
+│   ├── department/
+│   ├── maintenance/
+│   └── components/
+├── lib/
+├── public/
+├── package.json
+└── README.md
+```
 
-## Learn More
+## Backend Repository
 
-To learn more about Next.js, take a look at the following resources:
+YOUR_BACKEND_REPOSITORY_URL
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Developer
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+CivicPulse – Smart City Infrastructure Management Platform.

@@ -15,8 +15,8 @@ import {
   LoaderCircle,
 } from "lucide-react";
 
-import { apiFetch } from "@/lib/api";
-import NotificationBell from "@/app/components/NotificationBell";
+import { apiFetch } from "../../../lib/api";
+import NotificationBell from "../../components/NotificationBell";
 
 const statusStyles = {
   pending: "bg-yellow-100 text-yellow-700",

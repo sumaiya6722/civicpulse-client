@@ -43,7 +43,7 @@ export default function StaffPage() {
     const loadPageData = async () => {
       try {
         const [staffResponse, departmentResponse] = await Promise.all([
-          apiFetch("/staff"),
+          apiFetch("/staff?limit=100"),
           apiFetch("/departments"),
         ]);
 
@@ -194,7 +194,7 @@ export default function StaffPage() {
 
       setTeams([]);
 
-      const response = await apiFetch("/staff");
+      const response = await apiFetch("/staff?limit=100");
       setStaff(response.data || []);
     } catch (error) {
       setError(error.message || "Failed to create staff account.");
@@ -207,11 +207,11 @@ export default function StaffPage() {
     accountTypeFilter === "all"
       ? staff
       : staff.filter(
-          (member) => member.accountType === accountTypeFilter
-        );
+        (member) => member.accountType === accountTypeFilter
+      );
 
   return (
-    <div className="min-h-screen bg-gray-100 p-5 md:p-8">
+    <div className="min-h-screen text-black bg-gray-100 p-5 md:p-8">
       {/* Header */}
       <div className="mb-7">
         <h1 className="text-2xl font-bold text-gray-900">
@@ -406,7 +406,7 @@ export default function StaffPage() {
             <select
               value={accountTypeFilter}
               onChange={(e) => setAccountTypeFilter(e.target.value)}
-              className="rounded-lg border px-3 py-2 text-sm outline-none focus:border-blue-500"
+              className="rounded-lg bg-white border px-3 py-2 text-sm outline-none focus:border-blue-500"
             >
               <option value="all">All Staff</option>
               <option value="department">Department Staff</option>
@@ -463,11 +463,10 @@ export default function StaffPage() {
 
                       <td className="px-5 py-4">
                         <span
-                          className={`rounded-full px-3 py-1 text-xs font-medium ${
-                            member.accountType === "department"
+                          className={`rounded-full px-3 py-1 text-xs font-medium ${member.accountType === "department"
                               ? "bg-blue-100 text-blue-700"
                               : "bg-purple-100 text-purple-700"
-                          }`}
+                            }`}
                         >
                           {member.accountType === "department"
                             ? "Department"

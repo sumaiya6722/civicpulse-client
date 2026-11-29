@@ -1,6 +1,6 @@
 
-import StaffDashboard from "@/app/components/StaffDashboard";
+import MaintenanceDashboard from "../../components/MaintenanceDashboard";
 
-export default function MaintenanceDashboard() {
-  return <StaffDashboard role="maintenance" />;
+export default function MaintenanceDashboardPage() {
+  return <MaintenanceDashboard />;
 }

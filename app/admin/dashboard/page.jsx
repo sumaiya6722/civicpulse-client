@@ -18,7 +18,7 @@ import {
   LoaderCircle,
 } from "lucide-react";
 
-import { apiFetch } from "@/lib/api";
+import { apiFetch } from "../../../lib/api";
 
 const navigation = [
   {

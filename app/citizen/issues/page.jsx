@@ -16,7 +16,7 @@ import {
   X,
 } from "lucide-react";
 
-import { apiFetch } from "@/lib/api";
+import { apiFetch } from "../../../lib/api";
 
 const statusStyles = {
   pending: "bg-yellow-100 text-yellow-700",
@@ -117,7 +117,7 @@ export default function CitizenIssuesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-5 md:p-8">
+    <div className="min-h-screen p-5 md:p-8 bg-white text-black">
       {/* Header */}
       <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
@@ -125,7 +125,7 @@ export default function CitizenIssuesPage() {
             My Reports
           </h1>
 
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-gray-700">
             View and track all the infrastructure issues you have reported.
           </p>
         </div>
@@ -177,7 +177,7 @@ export default function CitizenIssuesPage() {
           <select
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
-            className="rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-blue-500"
+            className="rounded-lg bg-white border border-gray-300 px-4 py-3 text-sm outline-none focus:border-blue-500"
           >
             <option value="all">All Statuses</option>
             <option value="pending">Pending</option>
@@ -192,7 +192,7 @@ export default function CitizenIssuesPage() {
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-blue-500"
+            className="rounded-lg bg-white border border-gray-300 px-4 py-3 text-sm outline-none focus:border-blue-500"
           >
             <option value="all">All Categories</option>
             <option value="road">Road Damage</option>

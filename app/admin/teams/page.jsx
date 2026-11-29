@@ -191,7 +191,7 @@ export default function TeamsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 p-5 md:p-8">
+    <div className="min-h-screen text-black bg-gray-100 p-5 md:p-8">
       {/* Header */}
       <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
@@ -229,7 +229,7 @@ export default function TeamsPage() {
 
       {/* Create / Edit form */}
       {showForm && (
-        <div className="mb-6 rounded-xl border bg-white p-6 shadow-sm">
+        <div className="mb-6 rounded-xl border text-black bg-white p-6 shadow-sm">
           <div className="mb-5 flex items-center justify-between">
             <h2 className="text-lg font-semibold">
               {editingId ? "Edit Maintenance Team" : "Create Maintenance Team"}
@@ -271,7 +271,7 @@ export default function TeamsPage() {
                 value={formData.department}
                 onChange={handleChange}
                 required
-                className="w-full rounded-lg border px-4 py-3 text-sm outline-none focus:border-blue-500"
+                className="w-full bg-white rounded-lg border px-4 py-3 text-sm outline-none focus:border-blue-500"
               >
                 <option value="">Select a department</option>
 

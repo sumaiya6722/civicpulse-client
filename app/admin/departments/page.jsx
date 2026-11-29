@@ -171,7 +171,7 @@ export default function DepartmentsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 p-5 md:p-8">
+    <div className="min-h-screen text-black bg-gray-100 p-5 md:p-8">
       {/* Header */}
       <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>

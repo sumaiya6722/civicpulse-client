@@ -4,7 +4,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { authClient } from "@/lib/auth-client";
+import { authClient } from "../../lib/auth-client";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -71,7 +71,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-100 px-4">
+    <div className="flex min-h-screen items-center justify-center text-shadow-black bg-gray-100 px-4">
       <div className="w-full max-w-md rounded-xl bg-white p-8 shadow-md">
         <h1 className="mb-2 text-2xl font-bold text-gray-900">
           Welcome back
@@ -100,7 +100,7 @@ export default function LoginPage() {
               onChange={handleChange}
               placeholder="Enter your email"
               required
-              className="w-full rounded-md border border-gray-300 px-3 py-2 outline-none focus:border-blue-500"
+              className="w-full text-black rounded-md border border-gray-300 px-3 py-2 outline-none focus:border-blue-500"
             />
           </div>
 
@@ -116,7 +116,7 @@ export default function LoginPage() {
               onChange={handleChange}
               placeholder="Enter your password"
               required
-              className="w-full rounded-md border border-gray-300 px-3 py-2 outline-none focus:border-blue-500"
+              className="w-full text-black rounded-md border border-gray-300 px-3 py-2 outline-none focus:border-blue-500"
             />
           </div>
 

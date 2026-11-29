@@ -6,6 +6,7 @@ import {
   CircleMarker,
   Popup,
   useMapEvents,
+  Marker,
   useMap,
 } from "react-leaflet";
 import { useEffect } from "react";

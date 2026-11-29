@@ -2,12 +2,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+// import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Bell, CheckCheck, LoaderCircle } from "lucide-react";
 import { useRouter, usePathname } from "next/navigation";
 
-import { apiFetch } from "@/lib/api";
+import { apiFetch } from "../../lib/api";
 
 export default function NotificationBell() {
   const router = useRouter();

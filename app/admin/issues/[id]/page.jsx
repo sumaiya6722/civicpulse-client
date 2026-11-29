@@ -17,7 +17,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 
-import { apiFetch } from "@/lib/api";
+import { apiFetch } from "../../../../lib/api";
 
 const statuses = [
   "pending",
@@ -245,7 +245,7 @@ export default function IssueDetailsPage() {
   if (!issue) return null;
 
   return (
-    <div className="min-h-screen bg-gray-100 p-5 md:p-8">
+    <div className="min-h-screen text-black bg-gray-100 p-5 md:p-8">
       {/* Header */}
       <div className="mb-7">
         <Link
@@ -313,7 +313,7 @@ export default function IssueDetailsPage() {
                 </div>
                 <div>
                   <p className="text-xs text-gray-500">Location</p>
-                  <p className="font-medium">{issue.location}</p>
+                  <p className="font-medium"> {issue.location?.address || "Location unavailable"}</p>
                 </div>
               </div>
 
@@ -423,7 +423,7 @@ export default function IssueDetailsPage() {
                     setTeams([]);
                   }}
                   required
-                  className="w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:border-blue-500"
+                  className="w-full bg-white rounded-lg border px-3 py-2.5 text-sm outline-none focus:border-blue-500"
                 >
                   <option value="">Select department</option>
 
@@ -450,7 +450,7 @@ export default function IssueDetailsPage() {
                   onChange={(e) => setSelectedTeam(e.target.value)}
                   required
                   disabled={!selectedDepartment}
-                  className="w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:border-blue-500 disabled:bg-gray-100"
+                  className="w-full bg-white rounded-lg border px-3 py-2.5 text-sm outline-none focus:border-blue-500 disabled:bg-gray-100"
                 >
                   <option value="">Select maintenance team</option>
 
@@ -488,7 +488,7 @@ export default function IssueDetailsPage() {
                 <select
                   value={selectedStatus}
                   onChange={(e) => setSelectedStatus(e.target.value)}
-                  className="w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:border-blue-500"
+                  className="w-full bg-white rounded-lg border px-3 py-2.5 text-sm outline-none focus:border-blue-500"
                 >
                   {statuses.map((status) => (
                     <option key={status} value={status}>
