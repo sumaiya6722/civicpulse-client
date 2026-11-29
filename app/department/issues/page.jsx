@@ -14,7 +14,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 
-import { apiFetch } from "@/lib/api";
+import { apiFetch } from "../../../lib/api";
 
 const statusStyles = {
   pending: "bg-yellow-100 text-yellow-700",
