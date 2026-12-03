@@ -211,51 +211,62 @@ export default function StaffPage() {
       );
 
   return (
-    <div className="min-h-screen text-black bg-gray-100 p-5 md:p-8">
+
+    <div className="min-h-screen bg-slate-50 p-5 text-slate-800 md:p-8">
       {/* Header */}
-      <div className="mb-7">
-        <h1 className="text-2xl font-bold text-gray-900">
+      <div className="mb-8">
+        <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1 text-xs font-semibold text-cyan-700">
+          <Users size={14} />
+          CIVICPULSE MANAGEMENT
+        </div>
+
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">
           Staff Management
         </h1>
-        <p className="mt-1 text-sm text-gray-500">
+        <p className="mt-2 text-sm text-slate-500">
           Create and manage department and maintenance staff accounts.
         </p>
       </div>
 
       {/* Feedback */}
       {error && (
-        <div className="mb-5 flex items-center gap-2 rounded-lg bg-red-50 p-4 text-sm text-red-700">
-          <AlertCircle size={18} />
+        <div className="mb-5 flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+          <AlertCircle size={19} className="shrink-0" />
           {error}
         </div>
       )}
 
       {message && (
-        <div className="mb-5 flex items-center gap-2 rounded-lg bg-green-50 p-4 text-sm text-green-700">
-          <CheckCircle size={18} />
+        <div className="mb-5 flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-700">
+          <CheckCircle size={19} className="shrink-0" />
           {message}
         </div>
       )}
 
       <div className="grid gap-6 lg:grid-cols-3">
-        {/* Create staff form */}
-        <section className="rounded-xl border bg-white p-6 shadow-sm lg:col-span-1">
-          <div className="mb-5 flex items-center gap-3">
-            <div className="rounded-lg bg-blue-50 p-3 text-blue-600">
-              <UserPlus size={22} />
-            </div>
+        {/* Create Staff Form */}
+        <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:col-span-1">
+          <div className="border-b border-slate-100 bg-cyan-50/60 px-6 py-5">
+            <div className="flex items-center gap-3">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-100 text-cyan-700">
+                <UserPlus size={22} />
+              </div>
 
-            <div>
-              <h2 className="font-semibold">Create Staff Account</h2>
-              <p className="text-xs text-gray-500">
-                Add a new staff member
-              </p>
+              <div>
+                <h2 className="font-bold text-slate-900">
+                  Create Staff Account
+                </h2>
+                <p className="mt-1 text-xs text-slate-500">
+                  Add a new staff member
+                </p>
+              </div>
             </div>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-5 p-6">
+            {/* Full Name */}
             <div>
-              <label className="mb-2 block text-sm font-medium">
+              <label className="mb-2 block text-sm font-semibold text-slate-700">
                 Full Name
               </label>
 
@@ -266,12 +277,13 @@ export default function StaffPage() {
                 onChange={handleChange}
                 required
                 placeholder="Enter full name"
-                className="w-full rounded-lg border px-4 py-3 text-sm outline-none focus:border-blue-500"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-cyan-400 focus:bg-white focus:ring-4 focus:ring-cyan-50"
               />
             </div>
 
+            {/* Email */}
             <div>
-              <label className="mb-2 block text-sm font-medium">
+              <label className="mb-2 block text-sm font-semibold text-slate-700">
                 Email Address
               </label>
 
@@ -282,12 +294,13 @@ export default function StaffPage() {
                 onChange={handleChange}
                 required
                 placeholder="staff@example.com"
-                className="w-full rounded-lg border px-4 py-3 text-sm outline-none focus:border-blue-500"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-cyan-400 focus:bg-white focus:ring-4 focus:ring-cyan-50"
               />
             </div>
 
+            {/* Password */}
             <div>
-              <label className="mb-2 block text-sm font-medium">
+              <label className="mb-2 block text-sm font-semibold text-slate-700">
                 Temporary Password
               </label>
 
@@ -299,12 +312,16 @@ export default function StaffPage() {
                 required
                 minLength={8}
                 placeholder="Enter a password"
-                className="w-full rounded-lg border px-4 py-3 text-sm outline-none focus:border-blue-500"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-cyan-400 focus:bg-white focus:ring-4 focus:ring-cyan-50"
               />
+              <p className="mt-1.5 text-xs text-slate-400">
+                Password must contain at least 8 characters.
+              </p>
             </div>
 
+            {/* Staff Type */}
             <div>
-              <label className="mb-2 block text-sm font-medium">
+              <label className="mb-2 block text-sm font-semibold text-slate-700">
                 Staff Type
               </label>
 
@@ -312,15 +329,16 @@ export default function StaffPage() {
                 name="accountType"
                 value={formData.accountType}
                 onChange={handleChange}
-                className="w-full rounded-lg border px-4 py-3 text-sm outline-none focus:border-blue-500"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-cyan-400 focus:bg-white focus:ring-4 focus:ring-cyan-50"
               >
                 <option value="department">Department Staff</option>
                 <option value="maintenance">Maintenance Staff</option>
               </select>
             </div>
 
+            {/* Department */}
             <div>
-              <label className="mb-2 block text-sm font-medium">
+              <label className="mb-2 block text-sm font-semibold text-slate-700">
                 Department
               </label>
 
@@ -329,26 +347,24 @@ export default function StaffPage() {
                 value={formData.department}
                 onChange={handleChange}
                 required
-                className="w-full rounded-lg border px-4 py-3 text-sm outline-none focus:border-blue-500"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-cyan-400 focus:bg-white focus:ring-4 focus:ring-cyan-50"
               >
                 <option value="">Select department</option>
 
                 {departments
                   .filter((department) => department.isActive)
                   .map((department) => (
-                    <option
-                      key={department._id}
-                      value={department._id}
-                    >
+                    <option key={department._id} value={department._id}>
                       {department.name}
                     </option>
                   ))}
               </select>
             </div>
 
+            {/* Maintenance Team */}
             {formData.accountType === "maintenance" && (
               <div>
-                <label className="mb-2 block text-sm font-medium">
+                <label className="mb-2 block text-sm font-semibold text-slate-700">
                   Maintenance Team
                 </label>
 
@@ -358,132 +374,170 @@ export default function StaffPage() {
                   onChange={handleChange}
                   required
                   disabled={!formData.department}
-                  className="w-full rounded-lg border px-4 py-3 text-sm outline-none focus:border-blue-500 disabled:bg-gray-100"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-cyan-400 focus:bg-white focus:ring-4 focus:ring-cyan-50 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400"
                 >
                   <option value="">Select maintenance team</option>
 
                   {teams
-                    .filter((team) => team.isActive)
+                    .filter(
+                      (team) =>
+                        team.isActive &&
+                        team.department?._id === formData.department
+                    )
                     .map((team) => (
                       <option key={team._id} value={team._id}>
                         {team.name}
                       </option>
                     ))}
                 </select>
+
+                {!formData.department && (
+                  <p className="mt-2 text-xs text-slate-400">
+                    Select a department first to choose a maintenance team.
+                  </p>
+                )}
               </div>
             )}
 
-            <button
-              type="submit"
-              disabled={saving}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
-            >
-              {saving ? (
-                <>
-                  <LoaderCircle size={17} className="animate-spin" />
-                  Creating Account...
-                </>
-              ) : (
-                <>
-                  <UserPlus size={17} />
-                  Create Staff Account
-                </>
-              )}
-            </button>
+            {/* Submit */}
+            <div className="border-t border-slate-100 pt-5">
+              <button
+                type="submit"
+                disabled={saving}
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-500 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-cyan-600 focus:outline-none focus:ring-4 focus:ring-cyan-100 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {saving ? (
+                  <>
+                    <LoaderCircle size={17} className="animate-spin" />
+                    Creating Account...
+                  </>
+                ) : (
+                  <>
+                    <UserPlus size={17} />
+                    Create Staff Account
+                  </>
+                )}
+              </button>
+            </div>
           </form>
         </section>
 
-        {/* Staff list */}
-        <section className="overflow-hidden rounded-xl border bg-white shadow-sm lg:col-span-2">
-          <div className="flex flex-col justify-between gap-4 border-b px-5 py-4 sm:flex-row sm:items-center">
+        {/* Staff List */}
+        <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:col-span-2">
+          <div className="flex flex-col justify-between gap-4 border-b border-slate-100 px-6 py-5 sm:flex-row sm:items-center">
             <div>
-              <h2 className="font-semibold">Registered Staff</h2>
-              <p className="mt-1 text-sm text-gray-500">
-                {filteredStaff.length} staff members
+              <h2 className="text-lg font-bold text-slate-900">
+                Registered Staff
+              </h2>
+              <p className="mt-1 text-sm text-slate-500">
+                Manage your department and maintenance staff.
               </p>
             </div>
 
-            <select
-              value={accountTypeFilter}
-              onChange={(e) => setAccountTypeFilter(e.target.value)}
-              className="rounded-lg bg-white border px-3 py-2 text-sm outline-none focus:border-blue-500"
-            >
-              <option value="all">All Staff</option>
-              <option value="department">Department Staff</option>
-              <option value="maintenance">Maintenance Staff</option>
-            </select>
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="inline-flex items-center gap-2 rounded-xl border border-cyan-100 bg-cyan-50 px-3 py-2">
+                <Users size={16} className="text-cyan-600" />
+                <span className="text-sm font-semibold text-cyan-700">
+                  {filteredStaff.length} Staff
+                </span>
+              </div>
+
+              <select
+                value={accountTypeFilter}
+                onChange={(e) => setAccountTypeFilter(e.target.value)}
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-700 outline-none transition focus:border-cyan-400 focus:bg-white focus:ring-4 focus:ring-cyan-50"
+              >
+                <option value="all">All Staff</option>
+                <option value="department">Department Staff</option>
+                <option value="maintenance">Maintenance Staff</option>
+              </select>
+            </div>
           </div>
 
           {loading ? (
-            <div className="flex items-center justify-center py-20">
-              <LoaderCircle
-                className="animate-spin text-blue-600"
-                size={30}
-              />
-              <span className="ml-3 text-gray-500">
+            <div className="flex flex-col items-center justify-center py-20">
+              <LoaderCircle className="animate-spin text-cyan-500" size={34} />
+              <span className="mt-3 text-sm font-medium text-slate-500">
                 Loading staff...
               </span>
             </div>
           ) : filteredStaff.length === 0 ? (
-            <div className="py-20 text-center">
-              <Users
-                size={40}
-                className="mx-auto mb-3 text-gray-300"
-              />
-              <p className="font-medium text-gray-700">
+            <div className="px-5 py-20 text-center">
+              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-cyan-50 text-cyan-500">
+                <Users size={32} />
+              </div>
+
+              <p className="font-semibold text-slate-800">
                 No staff members found
               </p>
-              <p className="mt-1 text-sm text-gray-500">
+              <p className="mt-2 text-sm text-slate-500">
                 Staff accounts will appear here after creation.
               </p>
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-162.5 text-left text-sm">
-                <thead className="bg-gray-50 text-gray-500">
+                <thead className="bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
                   <tr>
-                    <th className="px-5 py-4 font-medium">Staff Member</th>
-                    <th className="px-5 py-4 font-medium">Account Type</th>
-                    <th className="px-5 py-4 font-medium">Department</th>
-                    <th className="px-5 py-4 font-medium">Team</th>
+                    <th className="px-6 py-4 font-semibold">Staff Member</th>
+                    <th className="px-6 py-4 font-semibold">Account Type</th>
+                    <th className="px-6 py-4 font-semibold">Department</th>
+                    <th className="px-6 py-4 font-semibold">Team</th>
                   </tr>
                 </thead>
 
-                <tbody className="divide-y">
+                <tbody className="divide-y divide-slate-100">
                   {filteredStaff.map((member) => (
-                    <tr key={member.id} className="hover:bg-gray-50">
-                      <td className="px-5 py-4">
-                        <p className="font-medium text-gray-900">
-                          {member.name}
-                        </p>
-                        <p className="mt-1 text-xs text-gray-500">
-                          {member.email}
-                        </p>
+                    <tr
+                      key={member.id}
+                      className="transition-colors hover:bg-cyan-50/40"
+                    >
+                      <td className="px-6 py-5">
+                        <div className="flex items-center gap-3">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cyan-50 font-bold text-cyan-700">
+                            {member.name?.charAt(0)?.toUpperCase() || "S"}
+                          </div>
+
+                          <div>
+                            <p className="font-semibold text-slate-800">
+                              {member.name}
+                            </p>
+                            <p className="mt-1 text-xs text-slate-500">
+                              {member.email}
+                            </p>
+                          </div>
+                        </div>
                       </td>
 
-                      <td className="px-5 py-4">
+                      <td className="px-6 py-5">
                         <span
-                          className={`rounded-full px-3 py-1 text-xs font-medium ${member.accountType === "department"
-                              ? "bg-blue-100 text-blue-700"
-                              : "bg-purple-100 text-purple-700"
+                          className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold ${member.accountType === "department"
+                              ? "bg-cyan-50 text-cyan-700 ring-1 ring-cyan-200"
+                              : "bg-violet-50 text-violet-700 ring-1 ring-violet-200"
                             }`}
                         >
+                          <span
+                            className={`h-1.5 w-1.5 rounded-full ${member.accountType === "department"
+                                ? "bg-cyan-500"
+                                : "bg-violet-500"
+                              }`}
+                          />
                           {member.accountType === "department"
                             ? "Department"
                             : "Maintenance"}
                         </span>
                       </td>
 
-                      <td className="px-5 py-4 text-gray-600">
+                      <td className="px-6 py-5 text-slate-600">
                         <div className="flex items-center gap-2">
-                          <Building2 size={16} />
+                          <Building2 size={16} className="shrink-0 text-cyan-600" />
                           {member.department?.name || "—"}
                         </div>
                       </td>
 
-                      <td className="px-5 py-4 text-gray-600">
+                      <td className="px-6 py-5 text-slate-600">
                         <div className="flex items-center gap-2">
-                          <Wrench size={16} />
+                          <Wrench size={16} className="shrink-0 text-cyan-600" />
                           {member.team?.name || "—"}
                         </div>
                       </td>
@@ -496,5 +550,6 @@ export default function StaffPage() {
         </section>
       </div>
     </div>
+
   );
 }

@@ -61,7 +61,7 @@ function NavbarContent()  {
   const linkClass = (href) =>
     `block rounded-lg px-3 py-2 text-sm font-medium transition ${
       pathname === href
-        ? "bg-blue-50 text-blue-700"
+        ? "bg-cyan-100 text-cyan-800"
         : "text-gray-700 hover:bg-gray-100"
     }`;
 
@@ -74,7 +74,7 @@ function NavbarContent()  {
           onClick={closeMenu}
           className="flex items-center gap-2"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-300 text-xl font-bold text-white">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-300 text-xl font-bold text-white hover:bg-cyan-500">
             C
           </span>
           <span className="text-xl font-bold text-gray-900">
@@ -106,7 +106,7 @@ function NavbarContent()  {
               </Link>
               <Link
                 href="/register"
-                className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
+                className="rounded-lg bg-cyan-400 px-4 py-2 text-sm font-semibold text-white transition hover:bg-cyan-500"
               >
                 Create Account
               </Link>

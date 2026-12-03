@@ -171,21 +171,27 @@ export default function DepartmentsPage() {
   };
 
   return (
-    <div className="min-h-screen text-black bg-gray-100 p-5 md:p-8">
+
+    <div className="min-h-screen bg-slate-50 p-5 text-slate-800 md:p-8">
       {/* Header */}
-      <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">
+          <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1 text-xs font-semibold text-cyan-700">
+            <Building2 size={14} />
+            CIVICPULSE MANAGEMENT
+          </div>
+
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">
             Department Management
           </h1>
-          <p className="mt-1 text-sm text-gray-500">
-            Create and manage CivicPulse departments.
+          <p className="mt-2 text-sm text-slate-500">
+            Create, organize, and manage your city departments.
           </p>
         </div>
 
         <button
           onClick={openCreateForm}
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-medium text-white hover:bg-blue-700"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-500 px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-cyan-200 transition hover:bg-cyan-600 hover:shadow-md focus:outline-none focus:ring-4 focus:ring-cyan-100"
         >
           <Plus size={19} />
           Add Department
@@ -194,39 +200,44 @@ export default function DepartmentsPage() {
 
       {/* Feedback */}
       {error && (
-        <div className="mb-5 flex items-center gap-2 rounded-lg bg-red-50 p-4 text-sm text-red-700">
-          <AlertCircle size={18} />
+        <div className="mb-5 flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+          <AlertCircle size={19} className="shrink-0" />
           {error}
         </div>
       )}
 
       {message && (
-        <div className="mb-5 flex items-center gap-2 rounded-lg bg-green-50 p-4 text-sm text-green-700">
-          <CheckCircle size={18} />
+        <div className="mb-5 flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-700">
+          <CheckCircle size={19} className="shrink-0" />
           {message}
         </div>
       )}
 
       {/* Create / Edit form */}
       {showForm && (
-        <div className="mb-6 rounded-xl border bg-white p-6 shadow-sm">
-          <div className="mb-5 flex items-center justify-between">
-            <h2 className="text-lg font-semibold">
-              {editingId ? "Edit Department" : "Create Department"}
-            </h2>
+        <div className="mb-8 overflow-hidden rounded-2xl border border-cyan-100 bg-white shadow-sm">
+          <div className="flex items-center justify-between border-b border-slate-100 bg-cyan-50/60 px-6 py-5">
+            <div>
+              <h2 className="text-lg font-bold text-slate-900">
+                {editingId ? "Edit Department" : "Create Department"}
+              </h2>
+              <p className="mt-1 text-sm text-slate-500">
+                Enter the department information below.
+              </p>
+            </div>
 
             <button
               onClick={closeForm}
-              className="rounded-lg p-2 text-gray-500 hover:bg-gray-100"
+              className="rounded-lg p-2 text-slate-400 transition hover:bg-white hover:text-slate-700"
               aria-label="Close form"
             >
               <X size={20} />
             </button>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-5 p-6">
             <div>
-              <label className="mb-2 block text-sm font-medium">
+              <label className="mb-2 block text-sm font-semibold text-slate-700">
                 Department Name
               </label>
 
@@ -237,12 +248,12 @@ export default function DepartmentsPage() {
                 onChange={handleChange}
                 placeholder="e.g. Road Maintenance Department"
                 required
-                className="w-full rounded-lg border px-4 py-3 text-sm outline-none focus:border-blue-500"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-cyan-400 focus:bg-white focus:ring-4 focus:ring-cyan-50"
               />
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-medium">
+              <label className="mb-2 block text-sm font-semibold text-slate-700">
                 Description
               </label>
 
@@ -252,15 +263,15 @@ export default function DepartmentsPage() {
                 onChange={handleChange}
                 rows={4}
                 placeholder="Describe the responsibilities of this department..."
-                className="w-full rounded-lg border px-4 py-3 text-sm outline-none focus:border-blue-500"
+                className="w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-cyan-400 focus:bg-white focus:ring-4 focus:ring-cyan-50"
               />
             </div>
 
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-3 border-t border-slate-100 pt-5">
               <button
                 type="submit"
                 disabled={saving}
-                className="rounded-lg bg-blue-600 px-5 py-3 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+                className="rounded-xl bg-cyan-500 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-cyan-600 focus:outline-none focus:ring-4 focus:ring-cyan-100 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {saving
                   ? "Saving..."
@@ -272,7 +283,7 @@ export default function DepartmentsPage() {
               <button
                 type="button"
                 onClick={closeForm}
-                className="rounded-lg border px-5 py-3 text-sm font-medium text-gray-600 hover:bg-gray-50"
+                className="rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
               >
                 Cancel
               </button>
@@ -282,88 +293,108 @@ export default function DepartmentsPage() {
       )}
 
       {/* Departments list */}
-      <div className="overflow-hidden rounded-xl border bg-white shadow-sm">
-        <div className="flex items-center justify-between border-b px-5 py-4">
+      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div className="flex flex-col justify-between gap-3 border-b border-slate-100 px-6 py-5 sm:flex-row sm:items-center">
           <div>
-            <h2 className="font-semibold">All Departments</h2>
-            <p className="mt-1 text-sm text-gray-500">
-              {departments.length} departments registered
+            <h2 className="text-lg font-bold text-slate-900">
+              All Departments
+            </h2>
+            <p className="mt-1 text-sm text-slate-500">
+              Manage your registered city departments.
             </p>
           </div>
 
-          <Building2 className="text-blue-600" size={23} />
+          <div className="inline-flex w-fit items-center gap-2 rounded-xl border border-cyan-100 bg-cyan-50 px-4 py-2">
+            <Building2 size={17} className="text-cyan-600" />
+            <span className="text-sm font-semibold text-cyan-700">
+              {departments.length} Departments
+            </span>
+          </div>
         </div>
 
         {loading ? (
-          <div className="flex items-center justify-center py-20">
-            <LoaderCircle className="animate-spin text-blue-600" size={30} />
-            <span className="ml-3 text-gray-500">
+          <div className="flex flex-col items-center justify-center py-20">
+            <LoaderCircle className="animate-spin text-cyan-500" size={34} />
+            <span className="mt-3 text-sm font-medium text-slate-500">
               Loading departments...
             </span>
           </div>
         ) : departments.length === 0 ? (
-          <div className="py-20 text-center">
-            <Building2
-              size={40}
-              className="mx-auto mb-3 text-gray-300"
-            />
-            <p className="font-medium text-gray-700">
+          <div className="px-5 py-20 text-center">
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-cyan-50 text-cyan-500">
+              <Building2 size={32} />
+            </div>
+
+            <p className="font-semibold text-slate-800">
               No departments found
             </p>
-            <p className="mt-1 text-sm text-gray-500">
+            <p className="mt-2 text-sm text-slate-500">
               Create your first department to get started.
             </p>
+
+            <button
+              onClick={openCreateForm}
+              className="mt-5 rounded-xl bg-cyan-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-cyan-600"
+            >
+              Add your first department
+            </button>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-162.5 text-left text-sm">
-              <thead className="bg-gray-50 text-gray-500">
+              <thead className="bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
                 <tr>
-                  <th className="px-5 py-4 font-medium">Department</th>
-                  <th className="px-5 py-4 font-medium">Description</th>
-                  <th className="px-5 py-4 font-medium">Status</th>
-                  <th className="px-5 py-4 text-right font-medium">
-                    Actions
-                  </th>
+                  <th className="px-6 py-4 font-semibold">Department</th>
+                  <th className="px-6 py-4 font-semibold">Description</th>
+                  <th className="px-6 py-4 font-semibold">Status</th>
+                  <th className="px-6 py-4 text-right font-semibold">Actions</th>
                 </tr>
               </thead>
 
-              <tbody className="divide-y">
+              <tbody className="divide-y divide-slate-100">
                 {departments.map((department) => (
-                  <tr key={department._id} className="hover:bg-gray-50">
-                    <td className="px-5 py-4">
+                  <tr
+                    key={department._id}
+                    className="transition-colors hover:bg-cyan-50/40"
+                  >
+                    <td className="px-6 py-5">
                       <div className="flex items-center gap-3">
-                        <div className="rounded-lg bg-blue-50 p-2 text-blue-600">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-50 text-cyan-600">
                           <Building2 size={20} />
                         </div>
 
-                        <span className="font-medium text-gray-900">
+                        <span className="font-semibold text-slate-800">
                           {department.name}
                         </span>
                       </div>
                     </td>
 
-                    <td className="max-w-xs px-5 py-4 text-gray-600">
-                      {department.description || "No description"}
+                    <td className="max-w-xs px-6 py-5 leading-relaxed text-slate-500">
+                      {department.description || "No description provided"}
                     </td>
 
-                    <td className="px-5 py-4">
+                    <td className="px-6 py-5">
                       <span
-                        className={`rounded-full px-3 py-1 text-xs font-medium ${
-                          department.isActive
-                            ? "bg-green-100 text-green-700"
-                            : "bg-gray-100 text-gray-600"
-                        }`}
+                        className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold ${department.isActive
+                            ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200"
+                            : "bg-slate-100 text-slate-500 ring-1 ring-slate-200"
+                          }`}
                       >
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full ${department.isActive
+                              ? "bg-emerald-500"
+                              : "bg-slate-400"
+                            }`}
+                        />
                         {department.isActive ? "Active" : "Inactive"}
                       </span>
                     </td>
 
-                    <td className="px-5 py-4">
+                    <td className="px-6 py-5">
                       <div className="flex justify-end gap-2">
                         <button
                           onClick={() => openEditForm(department)}
-                          className="rounded-lg border p-2 text-blue-600 hover:bg-blue-50"
+                          className="rounded-lg border border-cyan-100 bg-white p-2.5 text-cyan-700 transition hover:border-cyan-300 hover:bg-cyan-50"
                           title="Edit department"
                         >
                           <Pencil size={17} />
@@ -371,10 +402,8 @@ export default function DepartmentsPage() {
 
                         {department.isActive && (
                           <button
-                            onClick={() =>
-                              handleDeactivate(department._id)
-                            }
-                            className="rounded-lg border p-2 text-red-600 hover:bg-red-50"
+                            onClick={() => handleDeactivate(department._id)}
+                            className="rounded-lg border border-red-100 bg-white p-2.5 text-red-500 transition hover:border-red-200 hover:bg-red-50"
                             title="Deactivate department"
                           >
                             <Ban size={17} />
@@ -390,5 +419,6 @@ export default function DepartmentsPage() {
         )}
       </div>
     </div>
+
   );
 }
