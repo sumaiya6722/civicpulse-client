@@ -56,8 +56,10 @@ CivicPulse is a Smart City Infrastructure Management Platform that allows citize
 | Role | Email | Password |
 |---|---|---|
 | Maintenance Staff | demo.road.repair.team.1@example.com | CivicPulseDemo@2026 |
-| ADMIN | sumaiyaali6722@gmail.com |
-sumaiya@$9Z
+| Maintenance Staff | demo.traffic.infrastructure.team.1@example.com | CivicPulseDemo@2026 |
+| Maintenance Staff | demo.water.supply.team.1@example.com | CivicPulseDemo@2026 |
+| Maintenance Manager | demo.manager.roads.and.transportation@example.com | CivicPulseDemo@2026 |
+| ADMIN | sumaiyaali6722@gmail.com | sumaiya@$9Z |
 
 ## Installation
 

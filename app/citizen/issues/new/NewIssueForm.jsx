@@ -329,237 +329,293 @@ export default function NewIssuePage() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10">
-      <div className="mb-8">
-        <Link
-          href="/citizen/dashboard"
-          className="text-sm text-gray-500 hover:text-blue-600"
-        >
-          ← Back to Dashboard
-        </Link>
 
-        <h1 className="mt-4 text-3xl font-bold text-gray-900">
-          Report an Issue
-        </h1>
+    <div className="min-h-screen bg-slate-50 px-4 py-8 md:px-8 md:py-10">
+      <div className="mx-auto max-w-6xl">
 
-        <p className="mt-2 text-black">
-          Help improve your community by reporting an infrastructure problem.
-        </p>
-      </div>
-
-      <form
-        onSubmit={handleSubmit}
-        className="space-y-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm"
-      >
-        {/* Issue Title */}
-        <div>
-          <label className="mb-2 block font-medium text-gray-800">
-            Issue Title *
-          </label>
-
-          <input
-            type="text"
-            name="title"
-            value={formData.title}
-            onChange={handleChange}
-            placeholder="Example: Large pothole on the main road"
-            maxLength={150}
-            required
-            className="w-full rounded-lg text-black border border-gray-300 px-4 py-3 outline-none focus:border-blue-500"
-          />
-        </div>
-
-        {/* Description */}
-        <div>
-          <label className="mb-2 block font-medium text-gray-800">
-            Description *
-          </label>
-
-          <textarea
-            name="description"
-            value={formData.description}
-            onChange={handleChange}
-            placeholder="Describe the problem in detail..."
-            rows={5}
-            maxLength={2000}
-            required
-            className="w-full text-black rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-blue-500"
-          />
-        </div>
-
-        {/* Category */}
-        <div>
-          <label className="mb-2 block font-medium text-gray-800">
-            Issue Category *
-          </label>
-
-          <select
-            name="category"
-            value={formData.category}
-            onChange={handleChange}
-            required
-            className="w-full text-black rounded-lg border border-gray-300 bg-white px-4 py-3 outline-none focus:border-blue-500"
+        {/* Page Header */}
+        <div className="mb-7">
+          <Link
+            href="/citizen/dashboard"
+            className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-cyan-700"
           >
-            <option value="">Select a category</option>
+            <span>←</span>
+            Back to Dashboard
+          </Link>
 
-            {categories.map((category) => (
-              <option key={category.value} value={category.value}>
-                {category.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* Image Upload */}
-        <div>
-          <label className="mb-2 block font-medium text-gray-800">
-            Issue Photograph (Optional)
-          </label>
-
-          <input
-            type="file"
-            accept="image/*"
-            onChange={handleImageChange}
-            className="w-full text-black rounded-lg border border-gray-300 p-3"
-          />
-
-          <p className="mt-2 text-sm text-gray-500">
-            Maximum image size: 5 MB.
-          </p>
-
-          {preview && (
-            <div className="relative mt-4 h-56 w-full overflow-hidden rounded-lg">
-              <Image
-                src={preview}
-                alt="Selected issue photograph"
-                fill
-                unoptimized
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 768px"
-              />
+          <div className="mt-6">
+            <div className="mb-3 inline-flex rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-cyan-700">
+              Citizen Services
             </div>
-          )}
+
+            <h1 className="text-3xl font-bold tracking-tight text-slate-800">
+              Report an Issue
+            </h1>
+
+            <p className="mt-2 text-sm leading-relaxed text-slate-500">
+              Help improve your community by reporting an infrastructure problem.
+            </p>
+          </div>
         </div>
 
-        {/* Location */}
-        <div className="border-t border-gray-200 pt-6">
-          <h2 className="mb-2 text-xl font-semibold text-gray-900">
-            Issue Location
-          </h2>
+        {/* Form */}
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-8"
+        >
 
-          <p className="mb-5 text-sm text-gray-500">
-            Provide the address and GPS coordinates of the problem.
-          </p>
+          {/* Basic Information */}
+          <section className="space-y-5">
+            <div className="border-b border-slate-100 pb-4">
+              <h2 className="text-lg font-bold text-slate-800">
+                Issue Information
+              </h2>
+              <p className="mt-1 text-sm text-slate-500">
+                Tell us about the infrastructure problem.
+              </p>
+            </div>
 
-          <div className="mb-4">
-            <label className="mb-2 text-black block font-medium">
-              Select the issue location on the map
-            </label>
-
-            <p className="mb-3 text-sm text-gray-500">
-              Click anywhere on the map to select where the problem is located.
-            </p>
-
-            <LocationMap
-              latitude={formData.latitude}
-              longitude={formData.longitude}
-              onLocationSelect={handleMapLocationSelect}
-            />
-          </div>
-
-
-          <button
-            type="button"
-            onClick={handleGetLocation}
-            disabled={locationLoading}
-            className="mb-5 rounded-lg border border-blue-600 px-4 py-2.5 font-medium text-blue-600 transition hover:bg-blue-50 disabled:opacity-60"
-          >
-            {locationLoading
-              ? "Detecting Location and Address..."
-              : "Use My Current Location"}
-          </button>
-
-          <LocationPicker
-            latitude={formData.latitude}
-            longitude={formData.longitude}
-            onLocationSelect={handleMapLocationSelect}
-          />
-          
-          <div className="space-y-4">
+            {/* Issue Title */}
             <div>
-              <label className="mb-2 block font-medium text-gray-800">
-                Address *
+              <label className="mb-2 block text-sm font-semibold text-slate-700">
+                Issue Title *
               </label>
 
               <input
                 type="text"
-                name="address"
-                value={formData.address}
+                name="title"
+                value={formData.title}
                 onChange={handleChange}
-                placeholder="Enter the issue address"
+                placeholder="Example: Large pothole on the main road"
+                maxLength={150}
                 required
-                className="w-full text-black rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-blue-500"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-cyan-400 focus:bg-white focus:ring-4 focus:ring-cyan-100"
               />
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label className="mb-2 block font-medium text-gray-800">
-                  Latitude *
-                </label>
+            {/* Description */}
+            <div>
+              <label className="mb-2 block text-sm font-semibold text-slate-700">
+                Description *
+              </label>
 
-                <input
-                  type="number"
-                  name="latitude"
-                  value={formData.latitude}
-                  onChange={handleChange}
-                  placeholder="Example: 23.8103"
-                  step="any"
-                  min="-90"
-                  max="90"
-                  required
-                  className="w-full text-black rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-blue-500"
+              <textarea
+                name="description"
+                value={formData.description}
+                onChange={handleChange}
+                placeholder="Describe the problem in detail..."
+                rows={5}
+                maxLength={2000}
+                required
+                className="w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-cyan-400 focus:bg-white focus:ring-4 focus:ring-cyan-100"
+              />
+              <p className="mt-1 text-right text-xs text-slate-400">
+                Maximum 2000 characters
+              </p>
+            </div>
+
+            {/* Category */}
+            <div>
+              <label className="mb-2 block text-sm font-semibold text-slate-700">
+                Issue Category *
+              </label>
+
+              <select
+                name="category"
+                value={formData.category}
+                onChange={handleChange}
+                required
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-cyan-400 focus:bg-white focus:ring-4 focus:ring-cyan-100"
+              >
+                <option value="">Select a category</option>
+
+                {categories.map((category) => (
+                  <option key={category.value} value={category.value}>
+                    {category.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </section>
+
+          {/* Image Upload */}
+          <section className="space-y-4 border-t border-slate-100 pt-7">
+            <div>
+              <h2 className="text-lg font-bold text-slate-800">
+                Issue Photograph
+                <span className="ml-2 text-xs font-normal text-slate-400">
+                  Optional
+                </span>
+              </h2>
+              <p className="mt-1 text-sm text-slate-500">
+                Upload a photograph to help the maintenance team understand the issue.
+              </p>
+            </div>
+
+            <div className="rounded-xl border-2 border-dashed border-slate-200 bg-slate-50 p-5 transition hover:border-cyan-300 hover:bg-cyan-50/30">
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleImageChange}
+                className="w-full cursor-pointer text-sm text-slate-600 file:mr-4 file:rounded-lg file:border-0 file:bg-cyan-100 file:px-4 file:py-2 file:font-semibold file:text-cyan-800 hover:file:bg-cyan-200"
+              />
+
+              <p className="mt-3 text-xs text-slate-400">
+                Maximum image size: 5 MB.
+              </p>
+            </div>
+
+            {preview && (
+              <div className="relative mt-4 h-56 w-full overflow-hidden rounded-xl border border-slate-200">
+                <Image
+                  src={preview}
+                  alt="Selected issue photograph"
+                  fill
+                  unoptimized
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 768px"
                 />
               </div>
+            )}
+          </section>
 
-              <div>
-                <label className="mb-2 block font-medium text-gray-800">
-                  Longitude *
-                </label>
+          {/* Location Information */}
+          <section className="space-y-5 border-t border-slate-100 pt-7">
+            <div>
+              <h2 className="text-lg font-bold text-slate-800">
+                Issue Location
+              </h2>
+              <p className="mt-1 text-sm text-slate-500">
+                Provide the address and GPS coordinates of the problem.
+              </p>
+            </div>
 
-                <input
-                  type="number"
-                  name="longitude"
-                  value={formData.longitude}
-                  onChange={handleChange}
-                  placeholder="Example: 90.4125"
-                  step="any"
-                  min="-180"
-                  max="180"
-                  required
-                  className="w-full text-black rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-blue-500"
+            {/* Main Map */}
+            <div>
+              <label className="mb-2 block text-sm font-semibold text-slate-700">
+                Select the issue location on the map
+              </label>
+
+              <p className="mb-3 text-sm text-slate-500">
+                Click anywhere on the map to select where the problem is located.
+              </p>
+
+              <div className="overflow-hidden rounded-xl border border-slate-200">
+                <LocationMap
+                  latitude={formData.latitude}
+                  longitude={formData.longitude}
+                  onLocationSelect={handleMapLocationSelect}
                 />
               </div>
             </div>
-          </div>
-        </div>
 
-        {/* Error Message */}
-        {error && (
-          <div className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
-            {error}
-          </div>
-        )}
+            {/* Current Location Button */}
+            <button
+              type="button"
+              onClick={handleGetLocation}
+              disabled={locationLoading}
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-cyan-300 bg-cyan-50 px-4 py-3 text-sm font-semibold text-cyan-800 transition hover:bg-cyan-100 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+            >
+              {locationLoading
+                ? "Detecting Location and Address..."
+                : "Use My Current Location"}
+            </button>
 
-        {/* Submit */}
-        <button
-          type="submit"
-          disabled={loading || locationLoading}
-          className="w-full rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {loading ? "Submitting Report..." : "Submit Issue Report"}
-        </button>
-      </form>
+            {/* Location Picker */}
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <LocationPicker
+                latitude={formData.latitude}
+                longitude={formData.longitude}
+                onLocationSelect={handleMapLocationSelect}
+              />
+            </div>
+
+            {/* Address */}
+            <div className="space-y-4">
+              <div>
+                <label className="mb-2 block text-sm font-semibold text-slate-700">
+                  Address *
+                </label>
+
+                <input
+                  type="text"
+                  name="address"
+                  value={formData.address}
+                  onChange={handleChange}
+                  placeholder="Enter the issue address"
+                  required
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-cyan-400 focus:bg-white focus:ring-4 focus:ring-cyan-100"
+                />
+              </div>
+
+              {/* Coordinates */}
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="mb-2 block text-sm font-semibold text-slate-700">
+                    Latitude *
+                  </label>
+
+                  <input
+                    type="number"
+                    name="latitude"
+                    value={formData.latitude}
+                    onChange={handleChange}
+                    placeholder="Example: 23.8103"
+                    step="any"
+                    min="-90"
+                    max="90"
+                    required
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-cyan-400 focus:bg-white focus:ring-4 focus:ring-cyan-100"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-2 block text-sm font-semibold text-slate-700">
+                    Longitude *
+                  </label>
+
+                  <input
+                    type="number"
+                    name="longitude"
+                    value={formData.longitude}
+                    onChange={handleChange}
+                    placeholder="Example: 90.4125"
+                    step="any"
+                    min="-180"
+                    max="180"
+                    required
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-cyan-400 focus:bg-white focus:ring-4 focus:ring-cyan-100"
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Error Message */}
+          {error && (
+            <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+              <span className="font-bold">!</span>
+              <p>{error}</p>
+            </div>
+          )}
+
+          {/* Submit */}
+          <div className="border-t border-slate-100 pt-6">
+            <button
+              type="submit"
+              disabled={loading || locationLoading}
+              className="w-full rounded-xl bg-cyan-500 px-6 py-3.5 font-semibold text-slate-900 shadow-sm transition-all hover:bg-cyan-400 hover:shadow-md focus:outline-none focus:ring-4 focus:ring-cyan-200 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {loading ? "Submitting Report..." : "Submit Issue Report"}
+            </button>
+
+            <p className="mt-3 text-center text-xs text-slate-400">
+              Please review your issue details and location before submitting.
+            </p>
+          </div>
+        </form>
+      </div>
     </div>
+
   );
 }

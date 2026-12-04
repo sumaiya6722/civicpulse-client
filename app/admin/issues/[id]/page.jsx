@@ -6,6 +6,7 @@ import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   ArrowLeft,
+  ClipboardList,
   MapPin,
   CalendarDays,
   User,
@@ -245,12 +246,13 @@ export default function IssueDetailsPage() {
   if (!issue) return null;
 
   return (
-    <div className="min-h-screen text-black bg-gray-100 p-5 md:p-8">
+
+    <div className="min-h-screen bg-slate-50 p-5 text-slate-800 md:p-8">
       {/* Header */}
       <div className="mb-7">
         <Link
           href="/admin/issues"
-          className="mb-4 inline-flex items-center gap-2 text-sm text-gray-500 hover:text-blue-600"
+          className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-cyan-700"
         >
           <ArrowLeft size={17} />
           Back to Issues
@@ -258,16 +260,20 @@ export default function IssueDetailsPage() {
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">
+            <span className="mb-2 inline-flex items-center rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-cyan-700">
+              Admin Panel
+            </span>
+            <h1 className="text-2xl font-bold text-slate-900">
               Issue Details
             </h1>
-            <p className="mt-1 text-sm text-gray-500">
+            <p className="mt-1 text-sm text-slate-500">
               Review and manage this citizen report.
             </p>
           </div>
 
           <span
-            className={`rounded-full px-4 py-2 text-sm font-medium ${statusStyles[issue.status] || "bg-gray-100 text-gray-600"
+            className={`rounded-full px-4 py-2 text-sm font-semibold ${statusStyles[issue.status] ||
+              "bg-slate-100 text-slate-600"
               }`}
           >
             {issue.status}
@@ -277,14 +283,14 @@ export default function IssueDetailsPage() {
 
       {/* Feedback */}
       {error && (
-        <div className="mb-5 flex items-center gap-2 rounded-lg bg-red-50 p-4 text-sm text-red-700">
+        <div className="mb-5 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
           <AlertCircle size={18} />
           {error}
         </div>
       )}
 
       {message && (
-        <div className="mb-5 flex items-center gap-2 rounded-lg bg-green-50 p-4 text-sm text-green-700">
+        <div className="mb-5 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-700">
           <CheckCircle size={18} />
           {message}
         </div>
@@ -293,59 +299,76 @@ export default function IssueDetailsPage() {
       <div className="grid gap-6 lg:grid-cols-3">
         {/* Issue information */}
         <div className="space-y-6 lg:col-span-2">
-          <section className="rounded-xl border bg-white p-6 shadow-sm">
-            <h2 className="mb-5 text-lg font-semibold">
-              Report Information
-            </h2>
+          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="mb-5 flex items-center gap-3">
+              <div className="rounded-xl bg-cyan-50 p-2.5">
+                <ClipboardIcon className="text-cyan-600" size={20} />
+              </div>
+              <h2 className="text-lg font-semibold text-slate-900">
+                Report Information
+              </h2>
+            </div>
 
-            <h3 className="text-xl font-bold text-gray-900">
+            <h3 className="text-xl font-bold text-slate-900">
               {issue.title}
             </h3>
 
-            <p className="mt-4 leading-7 text-gray-600">
+            <p className="mt-4 leading-7 text-slate-600">
               {issue.description}
             </p>
 
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
               <div className="flex items-center gap-3">
-                <div className="rounded-lg bg-blue-50 p-3 text-blue-600">
+                <div className="rounded-xl bg-cyan-50 p-3 text-cyan-600">
                   <MapPin size={20} />
                 </div>
-                <div>
-                  <p className="text-xs text-gray-500">Location</p>
-                  <p className="font-medium"> {issue.location?.address || "Location unavailable"}</p>
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-slate-500">
+                    Location
+                  </p>
+                  <p className="wrap-break-word font-medium text-slate-800">
+                    {issue.location?.address || "Location unavailable"}
+                  </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-3">
-                <div className="rounded-lg bg-purple-50 p-3 text-purple-600">
+                <div className="rounded-xl bg-cyan-50 p-3 text-cyan-600">
                   <CalendarDays size={20} />
                 </div>
                 <div>
-                  <p className="text-xs text-gray-500">Reported on</p>
-                  <p className="font-medium">
+                  <p className="text-xs font-medium text-slate-500">
+                    Reported on
+                  </p>
+                  <p className="font-medium text-slate-800">
                     {formatDate(issue.createdAt)}
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-3">
-                <div className="rounded-lg bg-orange-50 p-3 text-orange-600">
+                <div className="rounded-xl bg-cyan-50 p-3 text-cyan-600">
                   <ClipboardIcon />
                 </div>
                 <div>
-                  <p className="text-xs text-gray-500">Category</p>
-                  <p className="font-medium">{issue.category}</p>
+                  <p className="text-xs font-medium text-slate-500">
+                    Category
+                  </p>
+                  <p className="font-medium text-slate-800">
+                    {issue.category}
+                  </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-3">
-                <div className="rounded-lg bg-green-50 p-3 text-green-600">
+                <div className="rounded-xl bg-cyan-50 p-3 text-cyan-600">
                   <User size={20} />
                 </div>
                 <div>
-                  <p className="text-xs text-gray-500">Reported by</p>
-                  <p className="font-medium">
+                  <p className="text-xs font-medium text-slate-500">
+                    Reported by
+                  </p>
+                  <p className="font-medium text-slate-800">
                     {issue.reportedByName || issue.reportedBy}
                   </p>
                 </div>
@@ -353,11 +376,11 @@ export default function IssueDetailsPage() {
             </div>
 
             {issue.resolutionNote && (
-              <div className="mt-6 rounded-lg bg-green-50 p-4">
-                <p className="font-semibold text-green-800">
+              <div className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+                <p className="font-semibold text-emerald-800">
                   Resolution Note
                 </p>
-                <p className="mt-2 text-sm text-green-700">
+                <p className="mt-2 text-sm leading-6 text-emerald-700">
                   {issue.resolutionNote}
                 </p>
               </div>
@@ -365,13 +388,18 @@ export default function IssueDetailsPage() {
           </section>
 
           {/* Activity history */}
-          <section className="rounded-xl border bg-white p-6 shadow-sm">
-            <h2 className="mb-5 text-lg font-semibold">
-              Issue Activity History
-            </h2>
+          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="mb-5 flex items-center gap-3">
+              <div className="rounded-xl bg-cyan-50 p-2.5">
+                <Clock className="text-cyan-600" size={20} />
+              </div>
+              <h2 className="text-lg font-semibold text-slate-900">
+                Issue Activity History
+              </h2>
+            </div>
 
             {activities.length === 0 ? (
-              <p className="text-sm text-gray-500">
+              <p className="rounded-xl bg-slate-50 p-4 text-sm text-slate-500">
                 No activity history available.
               </p>
             ) : (
@@ -381,16 +409,16 @@ export default function IssueDetailsPage() {
                     key={activity._id}
                     className="flex gap-3"
                   >
-                    <div className="mt-1 rounded-full bg-blue-50 p-2 text-blue-600">
+                    <div className="mt-1 rounded-full bg-cyan-50 p-2 text-cyan-600">
                       <Clock size={17} />
                     </div>
 
-                    <div className="flex-1 border-b pb-4">
-                      <p className="font-medium text-gray-800">
+                    <div className="flex-1 border-b border-slate-100 pb-4">
+                      <p className="font-medium text-slate-800">
                         {activity.description}
                       </p>
 
-                      <p className="mt-1 text-xs text-gray-500">
+                      <p className="mt-1 text-xs text-slate-500">
                         {formatDate(activity.createdAt)}
                       </p>
                     </div>
@@ -403,14 +431,20 @@ export default function IssueDetailsPage() {
 
         {/* Admin actions */}
         <div className="space-y-6">
-          <section className="rounded-xl border bg-white p-6 shadow-sm">
-            <h2 className="mb-5 text-lg font-semibold">
-              Assign Issue
-            </h2>
+          {/* Assign Issue */}
+          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="mb-5 flex items-center gap-3">
+              <div className="rounded-xl bg-cyan-50 p-2.5">
+                <Building2 className="text-cyan-600" size={20} />
+              </div>
+              <h2 className="text-lg font-semibold text-slate-900">
+                Assign Issue
+              </h2>
+            </div>
 
             <form onSubmit={handleAssign} className="space-y-4">
               <div>
-                <label className="mb-2 block text-sm font-medium">
+                <label className="mb-2 block text-sm font-medium text-slate-700">
                   Department
                 </label>
 
@@ -423,7 +457,7 @@ export default function IssueDetailsPage() {
                     setTeams([]);
                   }}
                   required
-                  className="w-full bg-white rounded-lg border px-3 py-2.5 text-sm outline-none focus:border-blue-500"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none transition focus:border-cyan-400 focus:bg-white focus:ring-4 focus:ring-cyan-100"
                 >
                   <option value="">Select department</option>
 
@@ -441,7 +475,7 @@ export default function IssueDetailsPage() {
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-medium">
+                <label className="mb-2 block text-sm font-medium text-slate-700">
                   Maintenance Team
                 </label>
 
@@ -450,7 +484,7 @@ export default function IssueDetailsPage() {
                   onChange={(e) => setSelectedTeam(e.target.value)}
                   required
                   disabled={!selectedDepartment}
-                  className="w-full bg-white rounded-lg border px-3 py-2.5 text-sm outline-none focus:border-blue-500 disabled:bg-gray-100"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none transition focus:border-cyan-400 focus:bg-white focus:ring-4 focus:ring-cyan-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400"
                 >
                   <option value="">Select maintenance team</option>
 
@@ -467,28 +501,34 @@ export default function IssueDetailsPage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="w-full rounded-lg bg-blue-600 px-4 py-3 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+                className="w-full rounded-xl bg-cyan-300 px-4 py-3 text-sm font-semibold text-slate-900 transition hover:bg-cyan-400 focus:outline-none focus:ring-4 focus:ring-cyan-100 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {saving ? "Saving..." : "Assign Issue"}
               </button>
             </form>
           </section>
 
-          <section className="rounded-xl border bg-white p-6 shadow-sm">
-            <h2 className="mb-5 text-lg font-semibold">
-              Update Issue Status
-            </h2>
+          {/* Update Issue Status */}
+          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="mb-5 flex items-center gap-3">
+              <div className="rounded-xl bg-cyan-50 p-2.5">
+                <ClipboardList className="text-cyan-600" size={20} />
+              </div>
+              <h2 className="text-lg font-semibold text-slate-900">
+                Update Issue Status
+              </h2>
+            </div>
 
             <form onSubmit={handleStatusUpdate} className="space-y-4">
               <div>
-                <label className="mb-2 block text-sm font-medium">
+                <label className="mb-2 block text-sm font-medium text-slate-700">
                   New Status
                 </label>
 
                 <select
                   value={selectedStatus}
                   onChange={(e) => setSelectedStatus(e.target.value)}
-                  className="w-full bg-white rounded-lg border px-3 py-2.5 text-sm outline-none focus:border-blue-500"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none transition focus:border-cyan-400 focus:bg-white focus:ring-4 focus:ring-cyan-100"
                 >
                   {statuses.map((status) => (
                     <option key={status} value={status}>
@@ -500,7 +540,7 @@ export default function IssueDetailsPage() {
 
               {selectedStatus === "resolved" && (
                 <div>
-                  <label className="mb-2 block text-sm font-medium">
+                  <label className="mb-2 block text-sm font-medium text-slate-700">
                     Resolution Note
                   </label>
 
@@ -510,7 +550,7 @@ export default function IssueDetailsPage() {
                     rows={4}
                     placeholder="Describe how the issue was resolved..."
                     required
-                    className="w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:border-blue-500"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none transition focus:border-cyan-400 focus:bg-white focus:ring-4 focus:ring-cyan-100"
                   />
                 </div>
               )}
@@ -518,32 +558,40 @@ export default function IssueDetailsPage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="w-full rounded-lg bg-green-600 px-4 py-3 text-sm font-medium text-white hover:bg-green-700 disabled:opacity-50"
+                className="w-full rounded-xl bg-cyan-300 px-4 py-3 text-sm font-semibold text-slate-900 transition hover:bg-cyan-400 focus:outline-none focus:ring-4 focus:ring-cyan-100 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {saving ? "Updating..." : "Update Status"}
               </button>
             </form>
           </section>
 
-          <section className="rounded-xl border bg-white p-6 shadow-sm">
-            <h2 className="mb-4 font-semibold">Current Assignment</h2>
+          {/* Current Assignment */}
+          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="mb-5 flex items-center gap-3">
+              <div className="rounded-xl bg-cyan-50 p-2.5">
+                <Building2 className="text-cyan-600" size={20} />
+              </div>
+              <h2 className="font-semibold text-slate-900">
+                Current Assignment
+              </h2>
+            </div>
 
             <div className="space-y-4 text-sm">
               <div className="flex items-start gap-3">
-                <Building2 size={19} className="text-gray-500" />
+                <Building2 size={19} className="mt-0.5 text-cyan-600" />
                 <div>
-                  <p className="text-gray-500">Department</p>
-                  <p className="font-medium">
+                  <p className="text-slate-500">Department</p>
+                  <p className="font-medium text-slate-800">
                     {issue.assignedDepartment?.name || "Not assigned"}
                   </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <Wrench size={19} className="text-gray-500" />
+                <Wrench size={19} className="mt-0.5 text-cyan-600" />
                 <div>
-                  <p className="text-gray-500">Maintenance Team</p>
-                  <p className="font-medium">
+                  <p className="text-slate-500">Maintenance Team</p>
+                  <p className="font-medium text-slate-800">
                     {issue.assignedTeam?.name || "Not assigned"}
                   </p>
                 </div>
@@ -553,6 +601,7 @@ export default function IssueDetailsPage() {
         </div>
       </div>
     </div>
+
   );
 }
 
