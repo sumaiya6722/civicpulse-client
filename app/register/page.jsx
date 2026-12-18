@@ -34,7 +34,7 @@ export default function RegisterPage() {
     setLoading(true);
 
     try {
-      const { data, error } = await authClient.signUp.email({
+      const { error } = await authClient.signUp.email({
         name: formData.name,
         email: formData.email,
         password: formData.password,
@@ -46,10 +46,12 @@ export default function RegisterPage() {
       }
 
       router.push("/");
-    } catch (error) {
+    } 
+    catch (error) {
       console.error("Registration error:", error);
       setError("Something went wrong. Please try again.");
-    } finally {
+    } 
+    finally {
       setLoading(false);
     }
   };

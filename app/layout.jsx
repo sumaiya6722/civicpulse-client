@@ -1,4 +1,3 @@
-
 import "leaflet/dist/leaflet.css";
 import Navbar from "./components/Navbar";
 import "./globals.css";

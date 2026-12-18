@@ -1,9 +1,13 @@
-
 "use client";
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from '../../lib/auth-client';
+
+
+
+
+
 
 export default function RoleGuard({ allowedRoles, children }) {
   const router = useRouter();
