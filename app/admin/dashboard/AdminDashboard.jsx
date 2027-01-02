@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import PageSkeleton from "../../components/ui/PageSkeleton";
 import Link from "next/link";
 import {
   LayoutDashboard,
@@ -14,7 +15,7 @@ import {
   CheckCircle,
   Clock,
   AlertCircle,
-  LoaderCircle,
+  // LoaderCircle,
   Layers,
   BarChart3,
 } from "lucide-react";
@@ -138,8 +139,8 @@ export default function AdminDashboard() {
                 key={item.name}
                 href={item.href}
                 className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all ${active
-                    ? "bg-cyan-300 text-slate-900 shadow-sm"
-                    : "text-slate-300 hover:bg-slate-800 hover:text-cyan-300"
+                  ? "bg-cyan-300 text-slate-900 shadow-sm"
+                  : "text-slate-300 hover:bg-slate-800 hover:text-cyan-300"
                   }`}
               >
                 <Icon size={19} />
@@ -166,7 +167,7 @@ export default function AdminDashboard() {
               <div className="mb-1 flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-cyan-500" />
                 <p className="text-xs font-semibold uppercase tracking-wider text-cyan-700">
-                GovTech Management
+                  GovTech Management
                 </p>
               </div>
               <h2 className="text-xl font-bold tracking-tight text-slate-800 md:text-2xl">
@@ -198,12 +199,7 @@ export default function AdminDashboard() {
           </div>
 
           {loading ? (
-            <div className="flex items-center justify-center rounded-2xl border border-slate-200 bg-white py-24 shadow-sm">
-              <LoaderCircle className="animate-spin text-cyan-600" size={32} />
-              <span className="ml-3 text-sm font-medium text-slate-500">
-                Loading dashboard...
-              </span>
-            </div>
+            <PageSkeleton type="dashboard" />
           ) : error ? (
             <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-red-700">
               <div className="flex items-center gap-2 font-semibold">

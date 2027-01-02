@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import PageSkeleton from '../../components/ui/PageSkeleton';
 import {
   Search,
   MapPin,
@@ -10,7 +11,7 @@ import {
   Eye,
   ChevronLeft,
   ChevronRight,
-  LoaderCircle,
+  // LoaderCircle,
   AlertCircle,
   Filter,
 } from "lucide-react";
@@ -275,10 +276,7 @@ export default function AdminIssuesPage() {
         </div>
 
         {loading ? (
-          <div className="flex items-center justify-center py-20">
-            <LoaderCircle className="animate-spin text-cyan-600" size={30} />
-            <span className="ml-3 text-slate-500">Loading issues...</span>
-          </div>
+          <PageSkeleton type='table'></PageSkeleton>
         ) : error ? (
           <div className="flex items-center gap-2 p-8 text-red-600">
             <AlertCircle size={20} />

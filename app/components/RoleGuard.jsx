@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from '../../lib/auth-client';
+import PageSkeleton from './ui/PageSkeleton';
 
 
 
@@ -36,9 +37,7 @@ export default function RoleGuard({ allowedRoles, children }) {
 
   if (isPending || !session?.user) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
-        <p className="text-gray-500">Checking authentication...</p>
-      </div>
+      <PageSkeleton type='auth'></PageSkeleton>
     );
   }
 
