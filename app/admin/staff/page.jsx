@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -52,7 +51,8 @@ export default function StaffPage() {
           setDepartments(departmentResponse.data || []);
         }
       } catch (error) {
-        if (!ignore) {
+
+        if (!ignore && error instanceof Error) {
           setError(error.message || "Failed to load staff information.");
         }
       } finally {

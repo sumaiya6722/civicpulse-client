@@ -178,7 +178,7 @@ export default function DepartmentsPage() {
         <div>
           <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1 text-xs font-semibold text-cyan-700">
             <Building2 size={14} />
-            CIVICPULSE MANAGEMENT
+            GOVTECH MANAGEMENT
           </div>
 
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">
